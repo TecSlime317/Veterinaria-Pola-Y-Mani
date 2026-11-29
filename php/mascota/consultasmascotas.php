@@ -51,9 +51,9 @@ foreach ($mascota as $m) {
     echo '<td>';
     echo '<details>';
     echo '<summary>Opciones</summary>';
-    echo '<button type="button">Ver</button>';
-    echo '<button type="button">Editar</button>';
-    echo '<button type="button">Eliminar</button>';
+    echo '<a class="boton boton-secundario" href="../../php/mascota/leerMascota.php?id=' . rawurlencode((string) $m['ID_Mascota']) . '">Ver</a>';
+    echo '<a class="boton boton-secundario" href="../../php/mascota/editar.php?id=' . rawurlencode((string) $m['ID_Mascota']) . '">Editar</a>';
+    echo '<a class="boton boton-secundario" href="../../php/mascota/eliminarMascota.php?id=' . rawurlencode((string) $m['ID_Mascota']) . '">Eliminar</a>';
     echo '</details>';
     echo '</td>';
     echo '</tr>';
