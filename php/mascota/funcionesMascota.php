@@ -58,6 +58,7 @@ function leerDatosFormularioMascota(): array
     $pesoTexto = trim($_POST['Peso'] ?? '');
     $fechaNacimiento = trim($_POST['FechaDeNacimiento'] ?? '');
     $estado = trim($_POST['Estado'] ?? '');
+    $estado = ucfirst(strtolower($estado));
 
     $idDueno = filter_var($idDuenoTexto, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     if ($idDueno === false) {
@@ -78,6 +79,14 @@ function leerDatosFormularioMascota(): array
         mostrarMensajeMascota('Fecha no válida', 'La fecha de nacimiento debe ser una fecha válida y no puede ser futura.', 400);
     }
 
+    if ($estado === '') {
+        $estado = 'Activo';
+    }
+
+    if (!in_array($estado, ['Activo', 'Inactivo'], true)) {
+        mostrarMensajeMascota('Estado no válido', 'El estado debe ser Activo o Inactivo.', 400);
+    }
+
     if (!duenoExiste((int) $idDueno)) {
         mostrarMensajeMascota('Dueño no encontrado', 'No existe un dueño con el ID indicado.', 404);
     }
@@ -90,7 +99,7 @@ function leerDatosFormularioMascota(): array
         'Raza' => ($raza === '' ? null : $raza),
         'Peso' => $peso,
         'FechaDeNacimiento' => $fechaNacimiento,
-        'Estado' => ($estado === '' ? null : $estado)
+        'Estado' => $estado
     ];
 }
 

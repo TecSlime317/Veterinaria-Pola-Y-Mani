@@ -69,7 +69,10 @@ try {
         </div>
         <div class="campo">
             <label for="estado">Estado</label>
-            <input type="text" id="estado" name="Estado" value="<?= valorCampoMascota($mascota['Estado']) ?>" maxlength="20">
+            <select id="estado" name="Estado" required>
+                <option value="Activo" <?= strtolower(trim((string) $mascota['Estado'])) === 'inactivo' ? '' : 'selected' ?>>Activo</option>
+                <option value="Inactivo" <?= strtolower(trim((string) $mascota['Estado'])) === 'inactivo' ? 'selected' : '' ?>>Inactivo</option>
+            </select>
         </div>
 
         <p class="nota">* El ID se muestra para identificar la mascota, pero no puede cambiarse.</p>
