@@ -2,6 +2,7 @@
 // awa123691: Carga los datos actuales y presenta el formulario de edición.
 require_once __DIR__ . '/funcionesMascota.php';
 
+// Valida el ID recibido en la URL antes de consultar la base de datos.
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $mascota = null;
 
@@ -10,6 +11,7 @@ if ($id === false || $id === null) {
 }
 
 try {
+    // Recupera la mascota por su llave primaria y rechaza IDs inexistentes.
     $mascota = obtenerMascotaPorId((int) $id);
     if ($mascota === null) {
         mostrarMensajeMascota('No encontrada', 'No se encontró una mascota con ese ID.', 404);
@@ -28,10 +30,12 @@ try {
     <link rel="stylesheet" href="../../css/index.css">
 </head>
 <body>
+<!-- Estructura principal del formulario con los datos actuales precargados. -->
 <main class="contenedor contenedor-angosto">
     <header class="encabezado"><h1>Actualizar mascota</h1></header>
 
     <form class="formulario" action="actualizarMascota.php" method="post">
+        <!-- El ID se muestra solo para identificar el registro y no se puede modificar. -->
         <div class="campo">
             <label for="idMascota">ID *</label>
             <input type="text" id="idMascota" name="ID_Mascota" value="<?= valorCampoMascota($mascota['ID_Mascota']) ?>" readonly>

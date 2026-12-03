@@ -2,17 +2,20 @@
 // awa123691: Muestra los datos de una mascota y sus citas asociadas.
 require_once __DIR__ . '/funcionesMascota.php';
 
+// Lee y valida el ID enviado por el listado de mascotas.
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if ($id === false || $id === null) {
     mostrarMensajeMascota('ID no válido', 'Se requiere un ID de mascota válido.', 400);
 }
 
 try {
+    // Obtiene el registro principal de la mascota.
     $mascota = obtenerMascotaPorId((int) $id);
     if ($mascota === null) {
         mostrarMensajeMascota('No encontrada', 'No se encontró una mascota con ese ID.', 404);
     }
 
+    // Consulta las citas que tienen como llave foránea el ID de esta mascota.
     $conexion = Database::getinstancia()->getConnection();
     $consulta = $conexion->prepare(
         'SELECT C.ID_Cita, C.Fecha, C.Hora, C.Estado
@@ -38,9 +41,11 @@ try {
     <link rel="stylesheet" href="../../css/index.css">
 </head>
 <body>
+<!-- Presenta la ficha vertical y el historial de citas relacionados con la mascota. -->
 <main class="contenedor">
     <header class="encabezado"><h1>Información de la mascota</h1></header>
     <div class="tabla-contenedor">
+        <!-- Cada fila muestra una propiedad de la mascota escapada para su despliegue seguro. -->
         <table class="tabla-datos"><tbody>
             <tr><th>ID</th><td><?= escaparMascota($mascota['ID_Mascota']) ?></td></tr>
             <tr><th>ID del dueño</th><td><?= escaparMascota($mascota['ID_Dueno']) ?></td></tr>

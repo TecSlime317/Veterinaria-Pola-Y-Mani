@@ -95,35 +95,20 @@
                 cuerpoTabla.innerHTML = '<tr class="fila-mensaje"><td colspan="10">No se pudieron cargar las mascotas (' + error.message + ').</td></tr>';
             });
 
-        // Alprox9: Los botones de cada fila los crea PHP DESPUÉS de cargar la página, por eso se escucha el clic
-        // en toda la tabla ("delegación de eventos") y se revisa cuál botón fue.
+        // Alprox9: Los enlaces de cada fila los crea PHP después de cargar la página, por eso se escucha el clic
+        // en toda la tabla ("delegación de eventos") y se identifica qué enlace fue seleccionado.
         cuerpoTabla.addEventListener('click', function (evento) {
-            // Alprox9: Busca el botón pulsado; si el clic no fue sobre un botón, no se hace nada.
-            var boton = evento.target.closest('button');
-            if (!boton) {
+            // Alprox9: Busca el enlace pulsado; si el clic no fue sobre uno de ellos, no se hace nada.
+            var enlace = evento.target.closest('a');
+            if (!enlace) {
                 return;
             }
 
-            // Alprox9: La primera celda de la fila contiene el ID de la mascota (ver consultasmascotas.php).
-            var fila = boton.closest('tr');
-            var id = fila.cells[0].textContent.trim();
-
-            // Alprox9: El texto del botón ("Ver", "Editar" o "Eliminar") indica qué acción se pidió.
-            var accion = boton.textContent.trim();
-
-            if (accion === 'Ver') {
-                // Alprox9: PENDIENTE: todavía no existe la pantalla para leer una mascota (no tiene boceto).
-                alert('La pantalla para ver la mascota con ID ' + id + ' aún no está creada.');
-            } else if (accion === 'Editar') {
-                // Alprox9: PENDIENTE: todavía no existe la pantalla para actualizar una mascota (no tiene boceto).
-                alert('La pantalla para editar la mascota con ID ' + id + ' aún no está creada.');
-            } else if (accion === 'Eliminar') {
-                // Alprox9: Pide confirmación antes de borrar para evitar eliminaciones accidentales.
-                if (confirm('¿Seguro que deseas eliminar la mascota con ID ' + id + '?')) {
-                    // Alprox9: PENDIENTE DE BACKEND: aquí debe llamarse al archivo PHP que elimina el registro
-                    // y luego recargar la lista con location.reload().
-                    alert('La eliminación aún no está conectada al servidor (ID ' + id + ').');
-                }
+            // Alprox9: Ver y Editar deben navegar directamente a sus páginas PHP.
+            // Alprox9: Solo Eliminar pide una confirmación adicional antes de abrir su pantalla de confirmación.
+            var accion = enlace.textContent.trim();
+            if (accion === 'Eliminar' && !confirm('¿Seguro que deseas eliminar esta mascota?')) {
+                evento.preventDefault();
             }
         });
     </script>

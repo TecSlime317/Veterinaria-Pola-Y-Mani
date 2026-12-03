@@ -3,12 +3,14 @@
 require_once __DIR__ . '/funcionesMascota.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Valida el ID oculto enviado por la pantalla de confirmación.
     $id = filter_input(INPUT_POST, 'ID_Mascota', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     if ($id === false || $id === null) {
         mostrarMensajeMascota('ID no válido', 'Se requiere un ID de mascota válido.', 400);
     }
 
     try {
+        // Inicia una transacción para eliminar citas y mascota como una operación conjunta.
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
         $conexion = Database::getinstancia()->getConnection();
 
@@ -27,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $consultaMascota->close();
 
         if (!$seElimino) {
+            // Si la mascota no existía, deshace la transacción y muestra el error correspondiente.
             $conexion->rollback();
             mostrarMensajeMascota('No encontrada', 'No se encontró una mascota con ese ID.', 404);
         }
@@ -45,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Cualquier solicitud que no sea GET en esta sección se considera método no permitido.
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     mostrarMensajeMascota('Método no permitido', 'Método de solicitud no permitido.', 405);
 }

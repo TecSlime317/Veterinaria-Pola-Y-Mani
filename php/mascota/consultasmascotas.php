@@ -1,9 +1,11 @@
 <?php
 // awa123691: Carga la conexión común del sistema y prepara las consultas de mascotas.
+// Genera el listado de mascotas y sus opciones de acciones para la tabla principal.
 require_once __DIR__ . '/../conexion.php';
 
 // awa123691: Recupera todas las mascotas con los campos que se muestran en la tabla de administración.
 function obtenermascota() {
+    // Obtiene las columnas necesarias y las devuelve como filas asociativas.
     $db = Database::getinstancia()->getConnection();
 
     // awa123691: Selecciona los datos requeridos de la tabla mascota.

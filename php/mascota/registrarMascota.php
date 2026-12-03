@@ -3,6 +3,7 @@
 require_once __DIR__ . '/funcionesMascota.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    // El endpoint solo acepta el envío del formulario de registro.
     mostrarMensajeMascota('Método no permitido', 'Esta página solo recibe datos desde el formulario de registro.', 405);
 }
 

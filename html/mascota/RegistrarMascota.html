@@ -24,10 +24,11 @@
 
         <!-- Alprox9: Formulario de alta. Los nombres (atributo name) coinciden con las columnas de la tabla
              mascota y son los que recibirá PHP en $_POST.
-             La ruta de "action" es PROVISIONAL: el archivo registrarMascota.php lo debe crear quien haga el backend.
+             La ruta de "action" envía los datos al archivo PHP que valida y registra la mascota.
              No lleva campo ID porque la base de datos lo genera sola. -->
         <form class="formulario" action="../../php/mascota/registrarMascota.php" method="post">
 
+            <!-- Identifica al dueño que será asociado a la mascota. -->
             <div class="campo">
                 <label for="id-dueno">ID del dueño</label>
                 <input type="number" id="id-dueno" name="ID_Dueno" min="1" required>

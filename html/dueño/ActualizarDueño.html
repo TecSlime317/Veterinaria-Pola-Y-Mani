@@ -23,7 +23,7 @@
         </header>
 
         <!-- Alprox9: Formulario de actualización. Los nombres (atributo name) son los que recibirá PHP en $_POST.
-             La ruta de "action" es PROVISIONAL: el archivo actualizarDueño.php lo debe crear quien haga el backend. -->
+             El enlace de action es la ruta que procesa el cambio y regresa al listado. -->
         <form class="formulario" action="../../php/dueño/actualizarDueño.php" method="post">
 
             <!-- Alprox9: ID del dueño. Se muestra para saber a quién se está modificando, pero es de solo lectura
@@ -74,9 +74,8 @@
             document.getElementById('idDueno').value = id;
         }
 
-        // Alprox9: PENDIENTE DE BACKEND: para precargar Nombre y Correo con los datos actuales del dueño,
-        // se puede hacer fetch('../../php/dueño/leerDueño.php?id=' + id) y asignar los valores a los inputs
-        // "nombre" y "correo" con .value.
+        // Alprox9: Esta versión HTML solo requiere la URL para completar el ID; la página PHP de edición
+        // es la que debe precargar el resto de campos consultando el registro antes de mostrar el formulario.
     </script>
 </body>
 </html>
